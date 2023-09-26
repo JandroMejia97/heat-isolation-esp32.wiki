@@ -5,11 +5,11 @@ Se hizo entrega de un sensor digital DHT11 y una placa ESP32.
 Realizamos una corrección del plan de proyecto en conjunto con Fernando del cual se deben realizar las siguientes correcciones/mejoras:
 
 1. Introducción:
-> * "Telgopor" no hacer tanto énfasis en el material aislante térmico, sino entenderlo como un __**Lugar Aislado**
-> * Si bien una de las ideas principales es el __**Monitoreo**, también debemos hacer foco en el __**Control**
+> * "Telgopor" no hacer tanto énfasis en el material aislante térmico, sino entenderlo como un __**Lugar Aislado**__
+> * Si bien una de las ideas principales es el __**Monitoreo**__, también debemos hacer foco en el __**Control**__
 > * Eliminar de la introducción las referencias al Telgopor y al sensor DHT11.
 2. Objetivos:
-> * No es tanto la __**Medición** el enfoque principal sino el __**Control**
+> * No es tanto la __**Medición**__ el enfoque principal sino el __**Control**__
 > * Agregar que se realiza un "Calentador" mediante resistencia/s cerámica/s
 3. Esquema Grafico:
 > * Se utilizara un ESP32 para el procesamiento paralelo y la comunicación. (Se planteó un WeMos pero se descarto)
@@ -34,7 +34,7 @@ Aunque primordialmente debemos ver la manera de montar el servidor web dentro de
 
 Tuvimos las siguientes dudas/complicaciones
 
-Definir que sensor infrarrojo y cuales/cuantas resistencias ceramicas utilizaremos. 
+Definir que sensor infrarrojo y cuales/cuantas resistencias cerámicas utilizaremos. 
 El segundo sensor DHT11 será digital como el primero que obtuvimos o será analógico.
 
 ## 25/9/23
