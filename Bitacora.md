@@ -1,7 +1,9 @@
 **Registro de labores hechas y problemas encontrados:**
 ## 18/9/23
 Se hizo entrega de un sensor digital DHT11 y una placa ESP32
+
 Realizamos una correccion del plan de proyecto en conjunto con Fernando del cual se deben realizar las siguientes correcciones/mejoras:
+
 Introduccion:
  -> "Telgopor" no hacer tanto enfasis en el material aislante termico, sino entenderlo como un **Lugar Aislado**
  -> Si bien una de las ideas principales es el **Monitoreo**, tambien debemos hacer foco en el **Control**
