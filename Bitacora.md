@@ -5,9 +5,7 @@ Se hizo entrega de un sensor digital DHT11 y una placa ESP32.
 Realizamos una corrección del plan de proyecto en conjunto con Fernando del cual se deben realizar las siguientes correcciones/mejoras:
 
 1. Introducción:
-* "Telgopor" no hacer tanto enfasis en el material aislante termico, sino entenderlo como un **Lugar Aislado**
-> 
-***
+> * "Telgopor" no hacer tanto enfasis en el material aislante termico, sino entenderlo como un **Lugar Aislado**
 * Si bien una de las ideas principales es el **Monitoreo**, tambien debemos hacer foco en el **Control**
 
 
@@ -22,6 +20,8 @@ En el dia de la fecha tuvimos una reunion de manera de definir las tareas proxim
 4. Enviar los datos a un servidor (por MQTT)
 
 Aunque primordialmente debemos ver la manera de montar el servidor web dentro del ESP32, de manera que el trabajo recolectado por los sensores y la comunicación sea eficiente.
+
+***
 
 Tuvimos las siguientes dudas/complicaciones
 
