@@ -11,14 +11,13 @@ Introduccion:
 
 ## 21/9/23
 En el dia de la fecha tuvimos una reunion de manera de definir las tareas proximas a realizar. Llegamos a la conclusion que debemos investigar sobre los siguientes temas:
-1. jygvjh
 
-1.Conectar la placa ESP32 a Wifi.
-2.Montar un servidor HTTP en el ESP32, que muestre una interfaz para:
-     *Configurar el disposivo
-     *Leer los datos del broker MQTT
-3.Programar los sensores (DHT11 e Infrarrojo)
-4.Enviar los datos a un servidor (por MQTT)
+1. Conectar la placa ESP32 a Wifi.
+2. Montar un servidor HTTP en el ESP32, que muestre una interfaz para:
+* Configurar el disposivo
+* Leer los datos del broker MQTT
+3. Programar los sensores (DHT11 e Infrarrojo)
+4. Enviar los datos a un servidor (por MQTT)
 
 Aunque primordialmente debemos ver la manera de montar el servidor web dentro del ESP32, de manera que el trabajo recolectado por los sensores y la comunicacion sea eficiente.
 
