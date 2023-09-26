@@ -11,7 +11,7 @@ Introduccion:
 
 ## 21/9/23
 En el dia de la fecha tuvimos una reunion de manera de definir las tareas proximas a realizar. Llegamos a la conclusion que debemos investigar sobre los siguientes temas:
-1. jhvh
+1. kbkdjxzckjzxbcjkzxbncjkxzbc
   1.Conectar la placa ESP32 a Wifi.
   2.Montar un servidor HTTP en el ESP32, que muestre una interfaz para:
      *Configurar el disposivo
