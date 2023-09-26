@@ -5,9 +5,18 @@ Se hizo entrega de un sensor digital DHT11 y una placa ESP32.
 Realizamos una corrección del plan de proyecto en conjunto con Fernando del cual se deben realizar las siguientes correcciones/mejoras:
 
 1. Introducción:
-> * "Telgopor" no hacer tanto énfasis en el material aislante térmico, sino entenderlo como un **Lugar Aislado**
-> * Si bien una de las ideas principales es el **Monitoreo**, también debemos hacer foco en el **Control**
-
+> * "Telgopor" no hacer tanto énfasis en el material aislante térmico, sino entenderlo como un __**Lugar Aislado**
+> * Si bien una de las ideas principales es el __**Monitoreo**, también debemos hacer foco en el __**Control**
+> * Eliminar de la introducción las referencias al Telgopor y al sensor DHT11.
+2. Objetivos:
+> * No es tanto la __**Medición** el enfoque principal sino el __**Control**
+> * Agregar que se realiza un "Calentador" mediante resistencia/s cerámica/s
+3. Esquema Grafico:
+> * Se utilizara un ESP32 para el procesamiento paralelo y la comunicación. (Se planteó un WeMos pero se descarto)
+4. Software:
+> * Interfaz de Usuario HTTP, como primera medida
+5. ESP/uControlador:
+> * Debe tener control y Acceso/Interfaz (HTTP; Wifi Access Point)
 
 ## 21/9/23
 En el día de la fecha tuvimos una reunión de manera de definir las tareas próximas a realizar. Llegamos a la conclusión que debemos investigar sobre los siguientes temas:
@@ -15,9 +24,7 @@ En el día de la fecha tuvimos una reunión de manera de definir las tareas pró
 1. Conectar la placa ESP32 a Wifi.
 2. Montar un servidor HTTP en el ESP32, que muestre una interfaz para:
 > * Configurar el dispositivo
->
-![Captura de pantalla 2023-07-12 133711](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/aca460d9-78be-4132-a5aa-de84a99300cb)
- * Leer los datos del bróker MQTT
+> * Leer los datos del bróker MQTT
 3. Programar los sensores (DHT11 e Infrarrojo)
 4. Enviar los datos a un servidor (por MQTT)
 
@@ -28,6 +35,6 @@ Aunque primordialmente debemos ver la manera de montar el servidor web dentro de
 Tuvimos las siguientes dudas/complicaciones
 
 Definir que sensor infrarrojo y cuales/cuantas resistencias ceramicas utilizaremos. 
-El segundo sensor DHT11 sera digital como el primero que obtuvimos o sera analogico.
+El segundo sensor DHT11 será digital como el primero que obtuvimos o será analógico.
 
 ## 25/9/23
