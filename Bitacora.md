@@ -37,4 +37,12 @@ Tuvimos las siguientes dudas/complicaciones
 Definir que sensor infrarrojo y cuales/cuantas resistencias cerámicas utilizaremos. 
 El segundo sensor DHT11 será digital como el primero que obtuvimos o será analógico.
 
-## 25/9/23
+## 11/10/23
+Nos reunimos a realizar la conexión del hardware/sensores necesario para el proyecto.
+Realizamos los cálculos para obtener la tensión suministrada a las resistencias de la siguiente manera:
+![calculos resistencias](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/071f7b59-1282-4565-8adb-cba9f546282c)
+
+Dudas/requisitos que tenemos: 
+Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
+Necesitamos cable de cobre que soporte 12V (el cable soldado a las resistencias cerámicas no soporta los volts necesarios para que las resistencias calienten de forma optima). Una alternativa seria conectarlo a 5V pero se tarda mas en ver un cambio en la temperatura.
+
