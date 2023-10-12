@@ -34,15 +34,24 @@ Aunque primordialmente debemos ver la manera de montar el servidor web dentro de
 
 Tuvimos las siguientes dudas/complicaciones
 
-Definir que sensor infrarrojo y cuales/cuantas resistencias cerámicas utilizaremos. 
-El segundo sensor DHT11 será digital como el primero que obtuvimos o será analógico.
+Definir que sensor infrarrojo y cuales/cuantas resistencias cerámicas utilizaremos. [COMPLETADO]
+El segundo sensor DHT11 será digital como el primero que obtuvimos o será analógico. [COMPLETADO]
 
 ## 11/10/23
-Nos reunimos a realizar la conexión del hardware/sensores necesario para el proyecto.
+
+En resumen iniciamos el repositorio para el proyecto, de manera de probar el estado de los sensores y comenzar a montar el servidor web HTTP. 
+Utilizamos la plataforma de desarrollo PlatformIo dentro de la herramienta Visual Studio Code para la programación del microcontrolador. Además conectamos el hardware y testeamos los sensores para el proyecto.
+
 Realizamos los cálculos para obtener la tensión suministrada a las resistencias de la siguiente manera:
 ![calculos resistencias](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/071f7b59-1282-4565-8adb-cba9f546282c)
 
+* Conectamos las resistencias con la fuente de alimentación y verificamos su correcto funcionamiento. Observamos que si le suministramos 5V de alimentación las resistencias tardan bastante en calentar el ambiente. El valor de tensión practico optimo es de 12V, pero el cable de cobre que esta soldado al dispositivo no soporta dicha tensión.
+
+* Utilizamos una placa de pruebas (protoboard) para conectar los sensores al ESP32
+>
+
+
 Dudas/requisitos que tenemos: 
-Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
-Necesitamos cable de cobre que soporte 12V (el cable soldado a las resistencias cerámicas no soporta los volts necesarios para que las resistencias calienten de forma optima). Una alternativa seria conectarlo a 5V pero se tarda mas en ver un cambio en la temperatura.
+>* Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
+>* Necesitamos cable de cobre que soporte 12V (el cable soldado a las resistencias cerámicas no soporta los volts necesarios para que las resistencias calienten de forma optima). Una alternativa seria conectarlo a 5V pero se tarda mas en ver un cambio en la temperatura.
 
