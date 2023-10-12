@@ -47,9 +47,12 @@ Realizamos los cálculos para obtener la tensión suministrada a las resistencia
 
 * Conectamos las resistencias con la fuente de alimentación y verificamos su correcto funcionamiento. Observamos que si le suministramos 5V de alimentación las resistencias tardan bastante en calentar el ambiente. El valor de tensión practico optimo es de 12V, pero el cable de cobre que esta soldado al dispositivo no soporta dicha tensión.
 
-* Utilizamos una placa de pruebas (protoboard) para conectar los sensores al ESP32
->
+* Investigamos mediante el datasheet de los sensores el correcto montaje de los sensores con el ESP32 utilizando una placa de pruebas (protoboard).
 
+>* Conexión del sensor infrarrojo
+> *FOTO DE FRAN PROTO*
+> Además podemos observar el censado correspondiente de los datos en la terminal serie:
+> ![censadoDatosSInf](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/546b547d-0865-4d8b-8da2-9685a8d11e05)
 
 Dudas/requisitos que tenemos: 
 >* Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
