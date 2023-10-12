@@ -50,9 +50,14 @@ Realizamos los cálculos para obtener la tensión suministrada a las resistencia
 * Investigamos mediante el datasheet de los sensores el correcto montaje de los sensores con el ESP32 utilizando una placa de pruebas (protoboard).
 
 >* Conexión del sensor infrarrojo
->* *FOTO DE FRAN PROTO*
+> ![protoSInf](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/0476fe0f-6146-4bd1-a4dc-90cd60e75e61) 
 >* Además podemos observar el censado correspondiente de los datos en la terminal serie:
 > ![censadoDatosSInf](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/546b547d-0865-4d8b-8da2-9685a8d11e05)
+
+>* Conexión del sensor DHT11
+> ![protoDHT11](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/17dc24b3-782b-467b-8ddb-c64539c11854)
+>* Siguiendo el mismo enfoque mostramos el censado de datos del sensor de temperatura y humedad relativa:
+> ![censadoDatosSDHT11](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/53dbbdb6-60a4-4217-bf07-cab1537a8472)
 
 Dudas/requisitos que tenemos: 
 >* Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
