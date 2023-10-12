@@ -52,7 +52,7 @@ Realizamos los cálculos para obtener la tensión suministrada a las resistencia
 >* Conexión del sensor infrarrojo
 >* *FOTO DE FRAN PROTO*
 >* Además podemos observar el censado correspondiente de los datos en la terminal serie:
->* ![censadoDatosSInf](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/546b547d-0865-4d8b-8da2-9685a8d11e05)
+> ![censadoDatosSInf](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/546b547d-0865-4d8b-8da2-9685a8d11e05)
 
 Dudas/requisitos que tenemos: 
 >* Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
