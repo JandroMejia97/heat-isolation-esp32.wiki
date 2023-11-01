@@ -73,7 +73,7 @@ Conseguido el acceso para edición (Prof. Fernando), recuerdo lo más importante
 
 Respecto a "Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web":
 >* Pueden tener un botón "toggle" o dos botones "On" y "Off" para que el usuario controle de manera directa la alimentación de las resistencias
->* El control de temperatura máxima debe tener prioridad sobre lo que el usuario requiera. Ej: si, por ejemplo, se configura temperatura máxima de 45C, las resistencias no deberían estar sin alimentación aunque el usuario requiera "On".
+>* El sistema debe tener un límite configurado para la temperatura máxima. El control de temperatura máxima debe tener prioridad sobre lo que el usuario requiera. Ej: si se configura temperatura máxima de 45C, las resistencias no deberían tener alimentación aunque el usuario requiera "On".
 >* Aunque es interesante "prender" y "apagar" a requerimiento del usuario, lo importante del proyecto es la experimentación de la variación térmica del sistema respecto de la transferencia de calor hacia el exterior, tal como lo comenté en persona. Les sugiero que en el Informe de Avance ya planteen (no necesariamente implementen todavía) los experimentos a realizar para directamente dedicarse a esos experimentos sobre el final del desarrollo una vez evaluado el Informe. Si no se les ocurre nada al respecto, me avisan por correo y lo conversamos en la clase previa a la entrega del Informe de Avance para que queden planteados
 
 Dado que ya tienen algunas partes probadas, les sugiero avanzar con un primer prototipo construido para ser incluido en el Informe de Avance y no postponer mucho la construcción. Si necesitan materiales, me avisan.
