@@ -77,3 +77,6 @@ Respecto a "Como hacer la lógica de conexión/desconexión para la resistencia 
 >* Aunque es interesante "prender" y "apagar" a requerimiento del usuario, lo importante del proyecto es la experimentación de la variación térmica del sistema respecto de la transferencia de calor hacia el exterior, tal como lo comenté en persona. Les sugiero que en el Informe de Avance ya planteen (no necesariamente implementen todavía) los experimentos a realizar para directamente dedicarse a esos experimentos sobre el final del desarrollo una vez evaluado el Informe. Si no se les ocurre nada al respecto, me avisan por correo y lo conversamos en la clase previa a la entrega del Informe de Avance para que queden planteados
 
 Dado que ya tienen algunas partes probadas, les sugiero avanzar con un primer prototipo construido para ser incluido en el Informe de Avance y no postponer mucho la construcción. Si necesitan materiales, me avisan.
+
+Se recomienda poner en esta bitácora lo que van decidiendo y acordando con el prof. para mantener un seguimiento del avance. Ahora mismo no es necesario que pongan lo que hemos conversado en clase entre el 11/10 y el 31/10, pero a partir de ahora les sugiero mantener el hilo conductor del avance en esta bitácora para la trazabilidad de las decisiones, implementaciones, verificaciones, experimentos, etc.
+
