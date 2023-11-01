@@ -66,7 +66,7 @@ Dudas/requisitos que tenemos:
 
 ## 31/10/23
 
-Conseguido el acceso para edición, recuerdo lo más importante que envié por correo para que quede documentado en esta bitácora:
+Conseguido el acceso para edición (Prof. Fernando), recuerdo lo más importante que envié por correo para que quede documentado en esta bitácora:
 >* El software del proyecto debe ser presentado como un proyecto del IDE de Arduino, listo para ser utilizado a partir de lo que se obtiene en este repositorio
 >* Es importante que la documentación permita replicar rápidamente el proyecto sin tener que recurrir a otras fuentes de información
 >* El sistema debe levantar su propia red WiFi, no depender de un Access Point externo
@@ -74,4 +74,5 @@ Conseguido el acceso para edición, recuerdo lo más importante que envié por c
 Respecto a "Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web":
 >* Pueden tener un botón "toggle" o dos botones "On" y "Off" para que el usuario controle de manera directa la alimentación de las resistencias
 >* El control de temperatura máxima debe tener prioridad sobre lo que el usuario requiera. Ej: si, por ejemplo, se configura temperatura máxima de 45C, las resistencias no deberían estar sin alimentación aunque el usuario requiera "On".
->* Aunque es interesante "prender" y "apagar" a requerimiento del usuario, lo importante del proyecto es la experimentación de la variación térmica del sistema respecto de la transferencia de calor hacia el exterior, tal como lo comenté en persona. Les sugiero que en el Informe de Avance ya planteen los experimentos a realizar para directamente dedicarse a esos experimentos sobre el final del desarrollo
+>* Aunque es interesante "prender" y "apagar" a requerimiento del usuario, lo importante del proyecto es la experimentación de la variación térmica del sistema respecto de la transferencia de calor hacia el exterior, tal como lo comenté en persona. Les sugiero que en el Informe de Avance ya planteen (no necesariamente implementen todavía) los experimentos a realizar para directamente dedicarse a esos experimentos sobre el final del desarrollo una vez evaluado el Informe. Si no se les ocurre nada al respecto, me avisan por correo y lo conversamos en la clase previa a la entrega del Informe de Avance para que queden planteados
+
