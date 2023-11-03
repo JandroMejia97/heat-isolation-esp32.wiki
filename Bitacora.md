@@ -80,3 +80,16 @@ Dado que ya tienen algunas partes probadas, les sugiero avanzar con un primer pr
 
 Se recomienda poner en esta bitácora lo que van decidiendo y acordando con el prof. para mantener un seguimiento del avance. Ahora mismo no es necesario que pongan lo que hemos conversado en clase entre el 11/10 y el 31/10, pero a partir de ahora les sugiero mantener el hilo conductor del avance en esta bitácora para la trazabilidad de las decisiones, implementaciones, verificaciones, experimentos, etc.
 
+# 01/10/2023
+
+Se procede a implementar FreeRTOS para optimizar la planificación de las tareas que realizará el sistema y que han sido identificadas hasta el momento.
+
+* **T1**: Lectura del DHT11 interno.
+* **T2**: Lectura del sensor infrarojo.
+* **T3**: Lectura del DHT11 externo.
+* **T4**: Envío de datos al servidor.
+* **T5**: Comparación de la temperaturas: Temp. Internas vs Temp. Deseada, Temp. Deseada vs Temp. Máxima.
+* **T6**: Servidor HTTP para gestión manual.
+* **T7**: Verification del estado de la red.
+
+Hasta el momento, se han implementado las tareas 1, hasta la 5 y 7. La tarea 6 sigue en desarrollo.
