@@ -1,0 +1,95 @@
+> **Registro de labores hechas y problemas encontrados:**
+## 18/9/23
+Se hizo entrega de un sensor digital DHT11 y una placa ESP32.
+
+Realizamos una corrección del plan de proyecto en conjunto con Fernando del cual se deben realizar las siguientes correcciones/mejoras:
+
+1. Introducción:
+> * "Telgopor" no hacer tanto énfasis en el material aislante térmico, sino entenderlo como un __**Lugar Aislado**__
+> * Si bien una de las ideas principales es el __**Monitoreo**__, también debemos hacer foco en el __**Control**__
+> * Eliminar de la introducción las referencias al Telgopor y al sensor DHT11.
+2. Objetivos:
+> * No es tanto la __**Medición**__ el enfoque principal sino el __**Control**__
+> * Agregar que se realiza un "Calentador" mediante resistencia/s cerámica/s
+3. Esquema Grafico:
+> * Se utilizara un ESP32 para el procesamiento paralelo y la comunicación. (Se planteó un WeMos pero se descarto)
+4. Software:
+> * Interfaz de Usuario HTTP, como primera medida
+5. ESP/uControlador:
+> * Debe tener control y Acceso/Interfaz (HTTP; Wifi Access Point)
+
+## 21/9/23
+En el día de la fecha tuvimos una reunión de manera de definir las tareas próximas a realizar. Llegamos a la conclusión que debemos investigar sobre los siguientes temas:
+
+1. Conectar la placa ESP32 a Wifi.
+2. Montar un servidor HTTP en el ESP32, que muestre una interfaz para:
+> * Configurar el dispositivo
+> * Leer los datos del bróker MQTT
+3. Programar los sensores (DHT11 e Infrarrojo)
+4. Enviar los datos a un servidor (por MQTT)
+
+Aunque primordialmente debemos ver la manera de montar el servidor web dentro del ESP32, de manera que el trabajo recolectado por los sensores y la comunicación sea eficiente.
+
+***
+
+Tuvimos las siguientes dudas/complicaciones
+
+Definir que sensor infrarrojo y cuales/cuantas resistencias cerámicas utilizaremos. [COMPLETADO]
+El segundo sensor DHT11 será digital como el primero que obtuvimos o será analógico. [COMPLETADO]
+
+## 11/10/23
+
+En resumen iniciamos el repositorio para el proyecto, de manera de probar el estado de los sensores y comenzar a montar el servidor web HTTP. 
+Utilizamos la plataforma de desarrollo PlatformIo dentro de la herramienta Visual Studio Code para la programación del microcontrolador. Además conectamos el hardware y testeamos los sensores para el proyecto.
+
+Realizamos los cálculos para obtener la tensión suministrada a las resistencias de la siguiente manera:
+![calculos resistencias](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/071f7b59-1282-4565-8adb-cba9f546282c)
+
+* Conectamos las resistencias con la fuente de alimentación y verificamos su correcto funcionamiento. Observamos que si le suministramos 5V de alimentación las resistencias tardan bastante en calentar el ambiente. El valor de tensión practico optimo es de 12V, pero el cable de cobre que esta soldado al dispositivo no soporta dicha tensión.
+
+* Investigamos mediante el datasheet de los sensores el correcto montaje de los sensores con el ESP32 utilizando una placa de pruebas (protoboard).
+
+>* Conexión del sensor infrarrojo
+> ![protoSInf](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/0476fe0f-6146-4bd1-a4dc-90cd60e75e61) 
+>* Además podemos observar el censado correspondiente de los datos en la terminal serie:
+> ![censadoDatosSInf](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/546b547d-0865-4d8b-8da2-9685a8d11e05)
+
+>* Conexión del sensor DHT11
+> ![protoDHT11](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/17dc24b3-782b-467b-8ddb-c64539c11854)
+>* Siguiendo el mismo enfoque mostramos el censado de datos del sensor de temperatura y humedad relativa:
+> ![censadoDatosSDHT11](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/53dbbdb6-60a4-4217-bf07-cab1537a8472)
+
+Dudas/requisitos que tenemos: 
+>* Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
+>* Necesitamos cable de cobre que soporte 12V (el cable soldado a las resistencias cerámicas no soporta los volts necesarios para que las resistencias calienten de forma optima). Una alternativa seria conectarlo a 5V pero se tarda mas en ver un cambio en la temperatura.
+
+
+## 31/10/23
+
+Conseguido el acceso para edición (Prof. Fernando), recuerdo lo más importante que envié por correo para que quede documentado en esta bitácora:
+>* El software del proyecto debe ser presentado como un proyecto del IDE de Arduino, listo para ser utilizado a partir de lo que se obtiene en este repositorio
+>* Es importante que la documentación permita replicar rápidamente el proyecto sin tener que recurrir a otras fuentes de información
+>* El sistema debe levantar su propia red WiFi, no depender de un Access Point externo
+
+Respecto a "Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web":
+>* Pueden tener un botón "toggle" o dos botones "On" y "Off" para que el usuario controle de manera directa la alimentación de las resistencias
+>* El sistema debe tener un límite configurado para la temperatura máxima. El control de temperatura máxima debe tener prioridad sobre lo que el usuario requiera. Ej: si se configura temperatura máxima de 45C, las resistencias no deberían tener alimentación aunque el usuario requiera "On".
+>* Aunque es interesante "prender" y "apagar" a requerimiento del usuario, lo importante del proyecto es la experimentación de la variación térmica del sistema respecto de la transferencia de calor hacia el exterior, tal como lo comenté en persona. Les sugiero que en el Informe de Avance ya planteen (no necesariamente implementen todavía) los experimentos a realizar para directamente dedicarse a esos experimentos sobre el final del desarrollo una vez evaluado el Informe. Si no se les ocurre nada al respecto, me avisan por correo y lo conversamos en la clase previa a la entrega del Informe de Avance para que queden planteados
+
+Dado que ya tienen algunas partes probadas, les sugiero avanzar con un primer prototipo construido para ser incluido en el Informe de Avance y no postponer mucho la construcción. Si necesitan materiales, me avisan.
+
+Se recomienda poner en esta bitácora lo que van decidiendo y acordando con el prof. para mantener un seguimiento del avance. Ahora mismo no es necesario que pongan lo que hemos conversado en clase entre el 11/10 y el 31/10, pero a partir de ahora les sugiero mantener el hilo conductor del avance en esta bitácora para la trazabilidad de las decisiones, implementaciones, verificaciones, experimentos, etc.
+
+## 01/10/2023
+
+Se procede a implementar FreeRTOS para optimizar la planificación de las tareas que realizará el sistema y que han sido identificadas hasta el momento.
+
+* **T1**: Lectura del DHT11 interno.
+* **T2**: Lectura del sensor infrarojo.
+* **T3**: Lectura del DHT11 externo.
+* **T4**: Envío de datos al servidor.
+* **T5**: Comparación de la temperaturas: Temp. Internas vs Temp. Deseada, Temp. Deseada vs Temp. Máxima.
+* **T6**: Servidor HTTP para gestión manual.
+* **T7**: Verification del estado de la red.
+
+Hasta el momento, se han implementado las tareas 1, hasta la 5 y 7. La tarea 6 sigue en desarrollo.
