@@ -63,6 +63,25 @@ Dudas/requisitos que tenemos:
 >* Como hacer la lógica de conexión/desconexión para la resistencia en la interfaz web.
 >* Necesitamos cable de cobre que soporte 12V (el cable soldado a las resistencias cerámicas no soporta los volts necesarios para que las resistencias calienten de forma optima). Una alternativa seria conectarlo a 5V pero se tarda mas en ver un cambio en la temperatura.
 
+## 23/10/23
+
+Se implemento una primer versión de un servidor HTTP en modo STA, con un par de botones de prueba. Para esto se utiliza la librería Wifi.h
+Cuando nos conectamos mediante la dirección IP que proporciona el ESP, podemos observar la siguiente vista:
+
+![image](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/c5c228cd-95f1-41ca-b070-a0eb4e1d8856)
+
+>* Una posible mejora es utilizar el ESP para generar su propia red WiFi en modo AP para que se conecten el resto de los dispositivos
+
+## 30/10/23
+* Se comenzó a realizar un primer prototipo para el ambiente controlado. Se disponen de manera adecuada los sensores para que midan correctamente los datos.
+* Se conectó un relé para controlar la fuente de alimentación mediante un pin del ESP de la siguiente manera:
+
+![image](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/e8eb0fe3-56e8-423d-800e-eba8aa25deea)
+
+* Se hicieron las pruebas necesarias para comprobar su correcto funcionamiento.
+* Se implementaron diagramas de estados que simulan el funcionamiento de los servidores HTTP y MQTT:
+
+![image](https://github.com/JandroMejia97/heat-isolation-esp32/assets/111906750/a5ebccb1-225c-43be-8481-5d0b3d01d816)
 
 ## 31/10/23
 
@@ -80,16 +99,18 @@ Dado que ya tienen algunas partes probadas, les sugiero avanzar con un primer pr
 
 Se recomienda poner en esta bitácora lo que van decidiendo y acordando con el prof. para mantener un seguimiento del avance. Ahora mismo no es necesario que pongan lo que hemos conversado en clase entre el 11/10 y el 31/10, pero a partir de ahora les sugiero mantener el hilo conductor del avance en esta bitácora para la trazabilidad de las decisiones, implementaciones, verificaciones, experimentos, etc.
 
-## 01/10/2023
+## 01/11/23
 
 Se procede a implementar FreeRTOS para optimizar la planificación de las tareas que realizará el sistema y que han sido identificadas hasta el momento.
 
 * **T1**: Lectura del DHT11 interno.
-* **T2**: Lectura del sensor infrarojo.
+* **T2**: Lectura del sensor infrarrojo.
 * **T3**: Lectura del DHT11 externo.
 * **T4**: Envío de datos al servidor.
 * **T5**: Comparación de la temperaturas: Temp. Internas vs Temp. Deseada, Temp. Deseada vs Temp. Máxima.
 * **T6**: Servidor HTTP para gestión manual.
-* **T7**: Verification del estado de la red.
+* **T7**: Verificación del estado de la red.
 
 Hasta el momento, se han implementado las tareas 1, hasta la 5 y 7. La tarea 6 sigue en desarrollo.
+
+Se finalizo el desarrollo del primer prototipo de ambiente controlado.
