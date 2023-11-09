@@ -113,4 +113,4 @@ Se procede a implementar FreeRTOS para optimizar la planificación de las tareas
 
 Hasta el momento, se han implementado las tareas 1, hasta la 5 y 7. La tarea 6 sigue en desarrollo.
 
-Se finalizo el desarrollo del primer prototipo de ambiente controlado.
+Se comenzo el desarrollo del primer prototipo de ambiente controlado.
