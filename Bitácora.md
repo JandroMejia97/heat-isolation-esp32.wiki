@@ -120,3 +120,64 @@ Se comenzo el desarrollo del primer prototipo de ambiente controlado.
 Se procedió a realizar las probar de manera integral las tareas implementadas usando FreeRTOS, pero no se obtuvieron resultados satisfactorios. A continuación, se muestra una imagen con los errores obtenidos al ejecutar dichas tareas:
 
 ![Errores obtenidos al ejecutar tareas](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/05710cb6-26c1-421f-bbcb-b76415d450b6)
+
+## 07/11/23
+
+Después de varios intentos fallidos para hacer funcionar la configuración de las tareas con FreeRTOS, desistimos de este enfoque e intentamos realizar la ejecución de las tareas mediante interrupciones. Dichas tareas se ejecutarían de la siguiente manera:
+
+* **T1** - Cada 15 segundos
+* **T2** - Cada 15 segundos
+* **T3** - Cada 15 segundos
+* **T4** - Cada 10 segundos
+* **T5** - Cada 15 segundos
+* **T6** - No aplica
+* **T7* - Cada 20 segundos
+
+De lo anterior, podemos determinar que el MCM de todas las tareas es de 5 segundos, por lo cual, tenemos que configurar el temporizador para que produzca una interrupción en dicho intervalo de tiempo. Para ello, nos basamos en la información disponible en los siguientes enlaces:
+
+* [ESP32 Timers & Timer Interrupts](https://circuitdigest.com/microcontroller-projects/esp32-timers-and-timer-interrupts)
+* [ESP32 Timers & Timer Interrupt Tutorial (Arduino IDE)](https://deepbluembedded.com/esp32-timers-timer-interrupt-tutorial-arduino-ide/)
+
+Por lo tanto, para determinar el número *ticks* necesarios, tenemos que usar la siguiente ecuación:
+$$T_{out}=TimerTicks*\frac{Prescaler}{TimerClockSpeed}$$
+
+Donde:
+
+* $T_{out}$: Tiempo deseado en _s_. En nuestro caso, 5 segundos.
+* $Prescaler$: Valor del prescaler. Para el ESP32, este valor es de 80.
+* $TimerClockSpeed$: Frecuencia del reloj del timer en _Hz_. Para el ESP32, esta frecuencia es de 160 MHz.
+
+Por lo tanto, el número de ticks necesarios para el temporizador está dado por:
+$$TimerTicks=\frac{T_{out}*TimerClockSpeed}{Prescaler}$$
+
+Así, el número de ticks necesarios para el temporizador es de:
+$$TimerTicks=\frac{5s*160000000Hz}{80}=10,000,000$$
+
+Por lo tanto, el código para configurar el temporizador es el siguiente:
+
+```c++
+// Configuración del temporizador
+hw_timer_t * timer = NULL;
+portMUX_TYPE timerMux = portMUX_INITIALIZER_UNLOCKED;
+const int timerTicks = 10000000;
+
+void IRAM_ATTR onTimer() {
+  portENTER_CRITICAL_ISR(&timerMux);
+  // Tareas a ejecutar
+  portEXIT_CRITICAL_ISR(&timerMux);
+}
+
+void setup() {
+  // Inicialización del temporizador
+  timer = timerBegin(0, 80, true);
+  timerAttachInterrupt(timer, &onTimer, true);
+  timerAlarmWrite(timer, timerTicks, true);
+  timerAlarmEnable(timer);
+}
+
+void loop() {
+  // Nada que hacer
+}
+```
+
+Con esto, se procedió a verificar el funcionamiento de las tareas.
