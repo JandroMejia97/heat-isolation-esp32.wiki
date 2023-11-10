@@ -182,7 +182,7 @@ void loop() {
 
 Con esto, se procedió a verificar el funcionamiento de las tareas.
 
-## 07/11/23
+## 07/11/23 - Ensamblado
 
 En la fase de ensamblado, se adquirió una placa perforada de dimensiones 5x10 junto con dos tiras de 40 pines. En este proceso, todos los componentes, incluyendo los sensores DHT, el relé y el sensor infrarrojo, fueron soldados a la placa perforada.
 
@@ -195,3 +195,12 @@ Esta meticulosa labor de soldadura garantizó una conexión robusta y eficiente 
 ![Imagen de WhatsApp 2023-11-09 a las 23 46 36_febb77e4](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/cf0497e4-ed17-4dda-b388-82383dcc7b71)
 
 ![Imagen de WhatsApp 2023-11-09 a las 23 46 34_7e5d7f7f](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/3d4eb06f-6c01-433f-aab5-5ced35071134)
+
+## 07/11/2023 - Programación
+
+Continuando con las pruebas en la temporización de las tareas nos percatamos de que, aunque la temporización estaba funcionando correctamente y el ESP32 intentaba leer datos de la cola para enviarlos al servidor, este se reiniciaba cada vez que se ejecutaban las tareas 1, 2 y 3, correspondientes a la lectura de los sensores, tal como se muestra en la siguiente imagen:
+
+![image](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/592e74e4-cdb8-4ec0-af13-490bead6106e)
+
+
+```c++
