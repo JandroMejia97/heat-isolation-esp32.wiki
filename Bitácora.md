@@ -121,7 +121,7 @@ Se procedió probar de manera integral las tareas implementadas usando FreeRTOS,
 
 ![Errores obtenidos al ejecutar tareas](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/05710cb6-26c1-421f-bbcb-b76415d450b6)
 
-## 07/11/23
+## 06/11/23
 
 Después de varios intentos fallidos para hacer funcionar la configuración de las tareas con FreeRTOS, desistimos de este enfoque e intentamos realizar la ejecución de las tareas mediante interrupciones. Dichas tareas se ejecutarían de la siguiente manera:
 
@@ -181,3 +181,17 @@ void loop() {
 ```
 
 Con esto, se procedió a verificar el funcionamiento de las tareas.
+
+## 07/11/23
+
+En la fase de ensamblado, se adquirió una placa perforada de dimensiones 5x10 junto con dos tiras de 40 pines. En este proceso, todos los componentes, incluyendo los sensores DHT, el relé y el sensor infrarrojo, fueron soldados a la placa perforada.
+
+![Imagen de WhatsApp 2023-11-09 a las 23 46 36_42abf74b](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/8300334e-013b-4d35-b292-3cb625042bdd)
+
+![Imagen de WhatsApp 2023-11-09 a las 23 46 36_12248cae](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/5855ff12-c83f-406d-9034-1a40c61a4712)
+
+Esta meticulosa labor de soldadura garantizó una conexión robusta y eficiente de los componentes a la placa, facilitando la interacción y el intercambio de datos entre ellos. Este enfoque de ensamblado proporciona una base sólida para el funcionamiento coherente del sistema, asegurando la integridad de las conexiones eléctricas y la estabilidad del prototipo del ambiente controlado.
+
+![Imagen de WhatsApp 2023-11-09 a las 23 46 36_febb77e4](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/cf0497e4-ed17-4dda-b388-82383dcc7b71)
+
+![Imagen de WhatsApp 2023-11-09 a las 23 46 34_7e5d7f7f](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/3d4eb06f-6c01-433f-aab5-5ced35071134)
