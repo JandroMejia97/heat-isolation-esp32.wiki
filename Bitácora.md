@@ -117,7 +117,7 @@ Se comenzo el desarrollo del primer prototipo de ambiente controlado.
 
 ## 05/11/23
 
-Se procedió a realizar las probar de manera integral las tareas implementadas usando FreeRTOS, pero no se obtuvieron resultados satisfactorios. A continuación, se muestra una imagen con los errores obtenidos al ejecutar dichas tareas:
+Se procedió probar de manera integral las tareas implementadas usando FreeRTOS, pero no se obtuvieron resultados satisfactorios. A continuación, se muestra una imagen con los errores obtenidos al ejecutar dichas tareas:
 
 ![Errores obtenidos al ejecutar tareas](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/05710cb6-26c1-421f-bbcb-b76415d450b6)
 
