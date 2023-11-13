@@ -203,6 +203,6 @@ Continuando con las pruebas en la temporización de las tareas nos percatamos de
 ![image](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/592e74e4-cdb8-4ec0-af13-490bead6106e)
 
 
-```c++
+" ```c++ "
 
 ## 07/11/2023 - Programación
