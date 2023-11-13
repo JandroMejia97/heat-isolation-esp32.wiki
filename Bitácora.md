@@ -205,4 +205,23 @@ Continuando con las pruebas en la temporización de las tareas nos percatamos de
 
 " ```c++ "
 
-## 07/11/2023 - Programación
+## 13/11/2023 - Uso de la Bitácora (prof. Fernando)
+
+La bitácora debe ser utilizada como tal, es decir como bitácora:
+- Escrituras secuenciales, una entrada no debería ser anterior en el tiempo a otra ya realizada.
+- Lectura secuencial, una entrada se refiere a otra anterior (ej: resuelve o responde a un problema/pregunta de una entrada anterior) o es nueva (suelen ser la mayoría).
+
+
+## 13/11/2023 - Evaluación, Consultas y Explicaciones sobre el Inf. de Avance (prof. Fernando)
+
+Incluir el gráfico que se hizo en la pizarra. Es conveniente que identifiquen/expliquen brevemente lo que fue detallado en cada caso.
+
+Incluyan la lista de materiales que necesitan para que les sea entregado y esperen confirmación por plataforma de comunicación con la cátedra para recibirlo.
+
+Incluyan el material adquirido y el costo cubierto por la cátedra
+
+Recuerden entregar todo el material utilizado además del que quede como parte integrante del proyecto (ej: un ESP32 "extra" que se les entregue para el desarrollo distribuido).
+
+ 
+
+
