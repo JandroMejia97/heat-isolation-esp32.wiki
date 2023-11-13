@@ -204,3 +204,5 @@ Continuando con las pruebas en la temporización de las tareas nos percatamos de
 
 
 ```c++
+
+## 07/11/2023 - Programación
