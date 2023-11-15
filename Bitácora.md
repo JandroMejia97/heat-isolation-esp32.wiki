@@ -222,6 +222,16 @@ Incluyan el material adquirido y el costo cubierto por la cátedra
 
 Recuerden entregar todo el material utilizado además del que quede como parte integrante del proyecto (ej: un ESP32 "extra" que se les entregue para el desarrollo distribuido).
 
- 
+## 15/11/2023 - Notas prof. Fernando
+
+Agregar foto del material entregado hoy
+
+En el informe final pongan explícitamente la url de este repositorio y aclaren que en el repositorio está la bitácora con formato de wiki
+
+
+
+
+
+
 
 
