@@ -228,8 +228,12 @@ Agregar foto del material entregado hoy
 
 En el informe final pongan explícitamente la url de este repositorio y aclaren que en el repositorio está la bitácora con formato de wiki
 
+## 16/11/2023 - Notas prof. Fernando
 
-
+Habiendo revisado el repositorio, no está el proyecto para el IDE de Arduino que corresponde a lo que entregaron como informe de avance. Para la entrega final:
+- El código en producción es el que corresponde al proyecto del IDE Arduino. Como les fue comentado, pueden desarrollar en el IDE que uds. elijan, pero la entrega debe funcionar a partir del proyecto del IDE de Arduino.
+- De manera similar al comentario anterior, toda consulta y evaluación será hecha sobre el proyecto del IDE de Arduino.
+- Deben explicitar la configuración del proyecto del IDE de Arduino con el cual compilan y suben el código, en particular la placa configurada en el IDE y si es necesario cambiar los valores "default" para esa placa seleccionada en el IDE.
 
 
 
