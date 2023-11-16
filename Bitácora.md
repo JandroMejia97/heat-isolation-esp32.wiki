@@ -235,6 +235,8 @@ Habiendo revisado el repositorio, no está el proyecto para el IDE de Arduino qu
 - De manera similar al comentario anterior, toda consulta y evaluación será hecha sobre el proyecto del IDE de Arduino.
 - Deben explicitar la configuración del proyecto del IDE de Arduino con el cual compilan y suben el código, en particular la placa configurada en el IDE y si es necesario cambiar los valores "default" para esa placa seleccionada en el IDE.
 
+Como para adelantar trabajo, ya pueden empezar a subir en el repositorio el código que vayan transportando al IDE para poder evaluarlo y probar que efectivamente el proyecto es replicable en el IDE que corresponde.
+
 
 
 
