@@ -240,7 +240,7 @@ Como para adelantar trabajo, ya pueden empezar a subir en el repositorio el cód
 
 
 ---------------------------------------
-https://github.com/me-no-dev/ESPAsyncWebServe //link al proyecto Arduino IDE
+(https://github.com/JandroMejia97/heat-isolation-esp32/tree/feature/arduino/lib)  //link al proyecto Arduino IDE]
 
 
 
