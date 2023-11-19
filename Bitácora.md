@@ -237,7 +237,15 @@ Habiendo revisado el repositorio, no está el proyecto para el IDE de Arduino qu
 
 Como para adelantar trabajo, ya pueden empezar a subir en el repositorio el código que vayan transportando al IDE para poder evaluarlo y probar que efectivamente el proyecto es replicable en el IDE que corresponde.
 
+## 19/11/2023 - Maquina de estados
 
+Luego del feedback recibido el día lunes y las sugerencias del profesor, procedimos a plantear la siguiente máquina de estados:
+
+![Máquina de estados](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/3194cc24-e0e3-455e-aa3b-df891a4a7a3a)
+
+En la imagen anterior se pueden observar los diferentes estados que tendrá el dispositivo, así como las variables de control que serán usadas para determinar si se debe permanecer en un estado en particula o cambiar a otro.
+
+Cabe mencionar que el valor de frontera de algunas de estas variables ha sido definido de manera arbitraria. Como ejemplo podemos mencionar que consideramos que 10% es el error máximo aceptable entre las mediciones a comparar, como lo son, la **temperatura interna** vs la **temperatura deseada** que el usuario configura para el experimento, así mismo para la comparación entre la **temperatura interna** y la del **exterior** al momento de medir la transferencia del calos del material.
 
 
 
