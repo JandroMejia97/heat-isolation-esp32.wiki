@@ -261,8 +261,17 @@ Por ahora, decidimos dejar de usar interrupciones y realizar una espera bloquean
 Implementación de tres vistas HTML: index.html, on.html, e informe.html.
 
 * index.html: Interfaz principal para monitorear y controlar el sistema.
+
+    ![index.html: Interfaz principal para monitorear y controlar el sistema.](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/aba396a3-cf6a-4e65-9970-e7e3a5b65b3d)
+
 * on.html: Vista para monitorear,apagar o finalizar el censado de datos del sistema de calefacción.
+
+    ![on.html: Vista para monitorear,apagar o finalizar el censado de datos del sistema de calefacción.](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/12af5227-4cdf-47eb-8bdc-558c488eb59c)
+
 * informe.html: Presentación de informe y registro de datos de temperatura.
+
+    ![informe.html: Presentación de informe y registro de datos de temperatura.](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/68c4ace5-f09f-4537-84e0-2bf83f8ff87c)
+
 * Uso de Fetch API para obtener datos del servidor y actualizar la interfaz.
 * Pruebas exitosas de las vistas en un entorno local.
 
