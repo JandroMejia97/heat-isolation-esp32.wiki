@@ -240,13 +240,30 @@ Como para adelantar trabajo, ya pueden empezar a subir en el repositorio el cód
 
 
 ---------------------------------------
-(https://github.com/JandroMejia97/heat-isolation-esp32/tree/feature/arduino/lib)  //link al proyecto Arduino IDE]
+[Enlace al proyecto Arduino IDE](https://github.com/JandroMejia97/heat-isolation-esp32/tree/feature/arduino/lib)
 
+## 19/11/2023 - Maquina de estados
+
+Luego del feedback recibido el lunes 13 y las sugerencias del profesor, procedimos a plantear la siguiente máquina de estados:
+
+![Máquina de estados](https://github.com/JandroMejia97/heat-isolation-esp32/assets/32623757/3194cc24-e0e3-455e-aa3b-df891a4a7a3a)
+
+En la imagen anterior se pueden observar los diferentes estados que tendrá el dispositivo, así como las variables de control que serán usadas para determinar si se debe permanecer en un estado en particular o cambiar a otro.
+
+Cabe mencionar que el valor de frontera de algunas de estas variables ha sido definido de manera arbitraria. Como ejemplo podemos mencionar que consideramos que 10% es el error máximo aceptable entre las mediciones a comparar, como lo son, la **temperatura interna** vs la **temperatura deseada** que el usuario configura para el experimento, así mismo para la comparación entre la **temperatura interna** y la del **exterior** al momento de medir la transferencia de calor.
+
+Luego, procedimos a programar el código correspondiente dicha máquina de estados, durante dicho proceso, volvimos a intentar generar interrupciones para realizar las mediciones cada cierto tiempo, pero obtuvimos el mismo resultado anterior. Sin embargo, en esta ocasión logramos identificar que el problema es generado al imprimir datos en la terminal, lo que provoca que el watchdog interrumpa el proceso y reinicie el dispositivo.
+
+Por ahora, decidimos dejar de usar interrupciones y realizar una espera bloqueante mínima de $10\mu s$, para reducir la pérdida de eventos provenientes del servidor HTTP. Queda por determinar si dicho valor es suficiente o se puede incrementar.
 
 ## 20/11/2023 - Notas prof. Fernando
 
 Por favor utilicen la bitácora con la sintaxis que uds. mismos definieron (la referencia al "link al proyecto Arduino IDE" no es consistente).
 
 Tengan en cuenta que están sobre las semanas finales del proyecto y las dudas que surjan no necesariamente serán respondidas de manera "inmediata". Dado que esta semana y la que viene no hay clase del lunes, se sugiere coordinar una clase de consulta en la semana para resolver dudas y evaluar avance semanal para la finalización del proyecto. Comunicarse por plataforma de la cátedra.
+
+## 20/11/2023
+
+El día 19/11 por error se pisó el contenido de la bitácora del trabajo realizado el día 18/11, ahí realizamos la actualización correspondiente y puede visualizar los cambios realizados en [este enlace](https://github.com/JandroMejia97/heat-isolation-esp32/wiki/Bit%C3%A1cora/_compare/236429a51fd74c24911a7b2f0fce9e0be1b25f47...3a07fa9179bbde9abd66fe306bda7d928b52a9bf).
 
 
