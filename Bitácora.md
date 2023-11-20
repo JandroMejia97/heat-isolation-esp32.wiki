@@ -243,5 +243,10 @@ Como para adelantar trabajo, ya pueden empezar a subir en el repositorio el cód
 (https://github.com/JandroMejia97/heat-isolation-esp32/tree/feature/arduino/lib)  //link al proyecto Arduino IDE]
 
 
+## 20/11/2023 - Notas prof. Fernando
+
+Por favor utilicen la bitácora con la sintaxis que uds. mismos definieron (la referencia al "link al proyecto Arduino IDE" no es consistente).
+
+Tengan en cuenta que están sobre las semanas finales del proyecto y las dudas que surjan no necesariamente serán respondidas de manera "inmediata". Dado que esta semana y la que viene no hay clase del lunes, se sugiere coordinar una clase de consulta en la semana para resolver dudas y evaluar avance semanal para la finalización del proyecto. Comunicarse por plataforma de la cátedra.
 
 
