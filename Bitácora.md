@@ -242,7 +242,7 @@ Como para adelantar trabajo, ya pueden empezar a subir en el repositorio el cód
 ---------------------------------------
 [Enlace al proyecto Arduino IDE](https://github.com/JandroMejia97/heat-isolation-esp32/tree/feature/arduino/lib)
 
-## 19/11/2023 - Maquina de estados
+## 18/11/2023 - Maquina de estados
 
 Luego del feedback recibido el lunes 13 y las sugerencias del profesor, procedimos a plantear la siguiente máquina de estados:
 
@@ -255,6 +255,18 @@ Cabe mencionar que el valor de frontera de algunas de estas variables ha sido de
 Luego, procedimos a programar el código correspondiente dicha máquina de estados, durante dicho proceso, volvimos a intentar generar interrupciones para realizar las mediciones cada cierto tiempo, pero obtuvimos el mismo resultado anterior. Sin embargo, en esta ocasión logramos identificar que el problema es generado al imprimir datos en la terminal, lo que provoca que el watchdog interrumpa el proceso y reinicie el dispositivo.
 
 Por ahora, decidimos dejar de usar interrupciones y realizar una espera bloqueante mínima de $10\mu s$, para reducir la pérdida de eventos provenientes del servidor HTTP. Queda por determinar si dicho valor es suficiente o se puede incrementar.
+
+## 18/11/2023 - Front End
+
+Implementación de tres vistas HTML: index.html, on.html, e informe.html.
+
+* index.html: Interfaz principal para monitorear y controlar el sistema.
+* on.html: Vista para monitorear,apagar o finalizar el censado de datos del sistema de calefacción.
+* informe.html: Presentación de informe y registro de datos de temperatura.
+* Uso de Fetch API para obtener datos del servidor y actualizar la interfaz.
+* Pruebas exitosas de las vistas en un entorno local.
+
+Este resumen destaca la implementación exitosa de las tres vistas HTML y las funcionalidades asociadas para monitorear, controlar y visualizar datos del sistema. Se ha logrado una interfaz funcional y atractiva para el usuario.
 
 ## 20/11/2023 - Notas prof. Fernando
 
