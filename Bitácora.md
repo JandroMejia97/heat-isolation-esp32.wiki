@@ -299,3 +299,8 @@ Para ello, se creó un archivo llamado `main.cpp` que contiene el código princi
 También, se crea un archivo llamado `credentials.h` que contiene las credenciales del Access Point. Este archivo no se sube al repositorio, ya que contiene información sensible.
 
 Además, en las vistas web se hace uso de Fetch API para obtener datos del servidor y actualizar la interfaz.
+
+
+## 22/11/2023 - Prof. Fernando
+
+Recuerden que, como fue explicado, este proyecto tiene una forma de utilización muy directa y sencilla, con lo cual la interfaz y sincronizaciones predefinidas también son muy directas y sencillas. Es posible que agregar capas de software como Fetch API genere más problemas que soluciones.
