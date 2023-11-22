@@ -305,3 +305,27 @@ Además, en las vistas web se hace uso de Fetch API para obtener datos del servi
 
 Recuerden que, como fue explicado, este proyecto tiene una forma de utilización muy directa y sencilla, con lo cual la interfaz y sincronizaciones predefinidas también son muy directas y sencillas. Es posible que agregar capas de software como Fetch API genere más problemas que soluciones.
 
+## 22/11/2023 - Avances
+
+> Fetch API lo utilizamos solamente en el navegador, para consumir los endpoints REST que creamos para obtener el estado del dispositivo.
+
+Trabajo realizado:
+
+* Corrección de errores al definir los diferentes endpoints HTTP y su respectivo handler.
+* Montar imagen con el sistema de archivos en el microcontrolador para gestionar vistas y archivos estáticos (estilos y JavaScript).
+* Integrando todo el sistema junto con el servidor HTTP, mediante la interacción con las vistas.
+* Validación de la interacción entre las vistas.
+
+El servidor HTTP cuenta con los siguientes endpoints:
+
+| Método | Endpoint | Descripción |
+| ------ | -------- | ----------- |
+| GET  | /           | Vista principal |
+| POST | /           | Válida los parámetros e inicia el censado de datos |
+| GET  | /on         | Vista para visualizar el estado del sistema y finalizar el censado de datos |
+| GET  | /status     | Obtiene el estado del sistema |
+| GET  | /report     | Vista para visualizar el informe y obtener las mediciones realizadas |
+| GET  | /results    | Obtiene las mediciones realizadas |
+| GET  | /styles.css | Obtiene el archivo de estilos |
+| GET  | /index.js   | Obtiene el archivo de JavaScript |
+| GET  | any         | Devuelve un error 404 |
