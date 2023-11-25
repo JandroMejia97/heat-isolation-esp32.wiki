@@ -329,3 +329,79 @@ El servidor HTTP cuenta con los siguientes endpoints:
 | GET  | /styles.css | Obtiene el archivo de estilos |
 | GET  | /index.js   | Obtiene el archivo de JavaScript |
 | GET  | any         | Devuelve un error 404 |
+
+## 24/11/23 - Consideraciones importantes.
+
+Tuvimos un feedback con nuestro cliente, Fernando. En este encuentro se hizo hincapié sobre los requerimientos indispensables para la realización del proyecto.
+
+Temas destacados:
+A lo largo del desarrollo se tomaron decisiones personales como utilizar un Servidor MQTT y utilizar el kernel FreeRTOS para la planificación de tareas.
+Debido a que se perdía el foco escencial del proyecto, se optó por descartar ambas implementaciones (esto no quiere decir que a futuro sean tenidas en cuenta).
+
+Las razones actuales son las siguientes:
+
+* Servidor MQTT: 
+
+> Una de las ventajas es poder ver de forma gráfica y ordenada los experimentos de *Transferencia de calor*. Si bien aporta claridad y es agradable a la vista, a fines funcionales no hay mejoras. 
+
+> Una de las desventajas es que al utilizarse como suscriptor en un MQTT personalizado, no aporta generalidad. 
+
+> Otra desventaja es que estar montado sobre una página web especifica, el ESP debe utilizarse en modo STA. Esto aporta complejidad y excede los requerimientos del usuario. 
+
+* FreeRTOS: 
+
+> Es un kernel que se utiliza específicamente para planificación de tareas en tiempo real. Cómo se charlo en el día de la fecha, se llego a la conclusión de que las tareas eran completamente secuenciales una respecto de otra. 
+
+> El único caso que es independiente de dichas tareas es cuando el usuario desea "apagar" el dispositivo en funcionamiento. 
+
+> Cómo conclusión no se logra explotar las capacidades FreeRTOS ante nuestro problema. Se agrega complejidad innecesaria.
+
+DECISIONES DESTACADAS:
+
+Se realiza la configuración del ESP en modo AP, de está forma no necesitamos conexión a internet ya que solo debemos proveer al usuario una IP local.
+Para el HTTP se hace uso de las siguientes librerías:
+
+> * SPIFFS para el manejo de archivos .html. Esto aporta organización frente al manejo de Strings y las distintas extensiones que solicita el usuario
+
+> * ESPAsyncWebServer para el manejo de solicitudes /GET y /POST. 
+
+---
+
+Para el cálculo de transferencia consideramos dos enfoques: 
+
+* Utilizar la fórmula de transferencia de calor 
+
+> Por Conducción:  
+
+$$q=kA(Tobjeto-Tambiente)$$ 
+
+k:conductividad
+
+A:area del objeto que transfiere calor
+
+> Por Radiación:
+
+$$ q= \epsilon\delta A(Tobjeto-Tambiente) $$
+
+$\epsilon$=emisitividad del objeto
+
+$\epsilon$(arcilla 70°)=0.9-0.95
+
+$\delta$=constante de Stefan-Boltzmann 
+
+A=area del objeto
+
+Para realizar un cálculo exacto hay que tener en cuenta ambas formas de transferencia de calor. Siendo la predominante la transferencia por conducción.
+Por diversas cuestiones se decidió descartar esta opción y tomar en cuenta la siguiente formula.
+
+* El segundo enfoque fue utilizar la diferencia entre temperaturas medidas por el sensor DHT en diferentes lugares del experimento. 
+
+Las formulas que se utilizaron son las siguiente:
+
+$$ Error Interno =
+| (TDHTInterno - Tdeseada)/Tdeseada | < 0,1 $$
+
+$$ Error Externo =
+| (TDHTInterno - TDHTExterno)/TDHTExterno | < 0,1 $$
+
+En nuestra implementación se considera que un error menor al 10% es suficiente para obtener el resultado esperado. En caso que se quiera una mayor precisión se debería utilizar un error menor.
