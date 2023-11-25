@@ -405,3 +405,6 @@ $$ Error Externo =
 | (TDHTInterno - TDHTExterno)/TDHTExterno | < 0,1 $$
 
 En nuestra implementación se considera que un error menor al 10% es suficiente para obtener el resultado esperado. En caso que se quiera una mayor precisión se debería utilizar un error menor.
+
+## 25/11/23 - Consultas sobre medición de experimentos.
+A día de hoy nos encontramos en condiciones de realizar los diferentes experimentos para controlar y medir la transferencia de calor. Nos interesaría saber con que profundidad y cuantos experimentos deberíamos llevar a cabo. 
