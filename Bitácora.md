@@ -411,7 +411,9 @@ A día de hoy nos encontramos en condiciones de realizar los diferentes experime
 
 ## 27/11/23 - Prof. Fernando
 
-Tengan en cuenta lo indicado en el comentario del 20/11 respecto a acordar una clase de consulta presencial.
+Sobre los experimentos, tengan en cuenta:
+- Lo indicado en el comentario del 20/11 respecto a acordar una clase de consulta presencial.
+- En cada explicación que tuvieron del sistema, tanto a ppios. del curso como en reuniones posteriores, se hicieron esquemas o explicaciones en el pizarrón del que tomaron fotos y pueden utilizar para tener como referencia en lo que se confirme en la consulta presencial. Esas fotos no han sido volcadas en esta bitácora y sería bueno que estén, tanto para referencia como para tener como punto de partida para/en la consulta presencial. Si no las tienen, no se preocupen, aunque deberían estar.
 
 Respecto a lo comentado con fecha del 24/11:
 - La reunión no fue ese día. Si bien no es necesariamente relevante, cuando a futuro se lea puede interpretarse que se hizo ese día. Es importante reflejar en la bitácora lo que se hizo cuando se hizo o al menos cuándo se hizo. Puede ser algo del estilo: "el día dd/mm/aa ... etc.". Es decir: se puede dejar constancia en la bitácora algo que sucedió en el pasado, indicando cuándo se llevó a cabo la tarea de la que se deja constancia. 
