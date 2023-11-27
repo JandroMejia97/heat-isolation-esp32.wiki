@@ -408,3 +408,11 @@ En nuestra implementación se considera que un error menor al 10% es suficiente 
 
 ## 25/11/23 - Consultas sobre medición de experimentos.
 A día de hoy nos encontramos en condiciones de realizar los diferentes experimentos para controlar y medir la transferencia de calor. Nos interesaría saber con que profundidad y cuantos experimentos deberíamos llevar a cabo. 
+
+## 27/11/23 - Prof. Fernando
+
+Tengan en cuenta lo indicado en el comentario del 20/11 respecto a acordar una clase de consulta presencial.
+
+Respecto a lo comentado con fecha del 24/11:
+- La reunión no fue ese día. Si bien no es necesariamente relevante, cuando a futuro se lea puede interpretarse que se hizo ese día. Es importante reflejar en la bitácora lo que se hizo cuando se hizo o al menos cuándo se hizo. Puede ser algo del estilo: "el día dd/mm/aa ... etc.". Es decir: se puede dejar constancia en la bitácora algo que sucedió en el pasado, indicando cuándo se llevó a cabo la tarea de la que se deja constancia. 
+- En este caso, dado que son consideraciones de requerimientos, es importante considerar que son detalles que se determinaron al ppio. del curso y que se ajustaron o repitieron y se dieron detalles específicos en esta reunión.
