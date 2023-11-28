@@ -4,4 +4,4 @@ Proyecto desarrollado por:
 * Torres, Gabriel
 * Mejía, Alejandro
 
-Definición y supervisón de la Cátedra Taller de Proyecto II - UNLP
+Definición y supervisión de la Cátedra Taller de Proyecto II - UNLP
