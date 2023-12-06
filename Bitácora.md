@@ -300,7 +300,6 @@ También, se crea un archivo llamado `credentials.h` que contiene las credencial
 
 Además, en las vistas web se hace uso de Fetch API para obtener datos del servidor y actualizar la interfaz.
 
-
 ## 22/11/2023 - Prof. Fernando
 
 Recuerden que, como fue explicado, este proyecto tiene una forma de utilización muy directa y sencilla, con lo cual la interfaz y sincronizaciones predefinidas también son muy directas y sencillas. Es posible que agregar capas de software como Fetch API genere más problemas que soluciones.
@@ -330,91 +329,109 @@ El servidor HTTP cuenta con los siguientes endpoints:
 | GET  | /index.js   | Obtiene el archivo de JavaScript |
 | GET  | any         | Devuelve un error 404 |
 
-## 24/11/23 - Consideraciones importantes.
+## 24/11/23 - Consideraciones importantes
 
 Tuvimos un feedback con nuestro cliente, Fernando. En este encuentro se hizo hincapié sobre los requerimientos indispensables para la realización del proyecto.
 
-Temas destacados:
+### Temas destacados
+
 A lo largo del desarrollo se tomaron decisiones personales como utilizar un Servidor MQTT y utilizar el kernel FreeRTOS para la planificación de tareas.
-Debido a que se perdía el foco escencial del proyecto, se optó por descartar ambas implementaciones (esto no quiere decir que a futuro sean tenidas en cuenta).
+Debido a que se perdía el foco esencial del proyecto, se optó por descartar ambas implementaciones (esto no quiere decir que a futuro sean tenidas en cuenta).
 
 Las razones actuales son las siguientes:
 
-* Servidor MQTT: 
+* Servidor MQTT:
 
-> Una de las ventajas es poder ver de forma gráfica y ordenada los experimentos de *Transferencia de calor*. Si bien aporta claridad y es agradable a la vista, a fines funcionales no hay mejoras. 
+    Una de las ventajas es poder ver de forma gráfica y ordenada los experimentos de *Transferencia de calor*. Si bien aporta claridad y es agradable a la vista, a fines funcionales no hay mejoras.
 
-> Una de las desventajas es que al utilizarse como suscriptor en un MQTT personalizado, no aporta generalidad. 
+    Una de las desventajas es que al utilizarse como suscriptor en un MQTT personalizado, no aporta generalidad.
 
-> Otra desventaja es que estar montado sobre una página web especifica, el ESP debe utilizarse en modo STA. Esto aporta complejidad y excede los requerimientos del usuario. 
+    Otra desventaja es que estar montado sobre una página web especifica, el ESP debe utilizarse en modo STA. Esto aporta complejidad y excede los requerimientos del usuario.
 
-* FreeRTOS: 
+* FreeRTOS:
 
-> Es un kernel que se utiliza específicamente para planificación de tareas en tiempo real. Cómo se charlo en el día de la fecha, se llego a la conclusión de que las tareas eran completamente secuenciales una respecto de otra. 
+    Es un kernel que se utiliza específicamente para planificación de tareas en tiempo real. Cómo se charlo en el día de la fecha, se llego a la conclusión de que las tareas eran completamente secuenciales una respecto de otra.
 
-> El único caso que es independiente de dichas tareas es cuando el usuario desea "apagar" el dispositivo en funcionamiento. 
+    El único caso que es independiente de dichas tareas es cuando el usuario desea *apagar* el dispositivo en funcionamiento.
 
-> Cómo conclusión no se logra explotar las capacidades FreeRTOS ante nuestro problema. Se agrega complejidad innecesaria.
+    Cómo conclusión no se logra explotar las capacidades FreeRTOS ante nuestro problema. Se agrega complejidad innecesaria.
 
-DECISIONES DESTACADAS:
+### Decisiones destacadas
 
-Se realiza la configuración del ESP en modo AP, de está forma no necesitamos conexión a internet ya que solo debemos proveer al usuario una IP local.
+* Se realiza la configuración del ESP en modo AP, de está forma no necesitamos conexión a internet ya que solo debemos proveer al usuario una IP local.
 Para el HTTP se hace uso de las siguientes librerías:
+* __SPIFFS__ para el manejo de archivos estáticos. Esto aporta organización frente al manejo de dicho contenido y las distintas extensiones que solicita el usuario
+* __ESPAsyncWebServer__ para el manejo de solicitudes /GET y /POST.
 
-> * SPIFFS para el manejo de archivos .html. Esto aporta organización frente al manejo de Strings y las distintas extensiones que solicita el usuario
+### Transferencia de calor
 
-> * ESPAsyncWebServer para el manejo de solicitudes /GET y /POST. 
+Para el cálculo de transferencia consideramos, en primer lugar, utilizar las fórmulas de transferencia de calor por:
 
----
+#### Conducción
 
-Para el cálculo de transferencia consideramos dos enfoques: 
+$$ q = kA(T_{objeto}-T_{ambiente})$$
 
-* Utilizar la fórmula de transferencia de calor 
+Donde:
 
-> Por Conducción:  
+* *k*: Conductividad
+* *A*: Área del objeto que transfiere calor
 
-$$q=kA(Tobjeto-Tambiente)$$ 
+#### Radiación
 
-k:conductividad
+$$ q= \epsilon\delta A(T_{objeto}-T_{ambiente}) $$
 
-A:area del objeto que transfiere calor
+Donde:
 
-> Por Radiación:
+* *$\epsilon$*: Emisitividad del objeto
+* *$\epsilon$(arcilla 70°)*: *0.9 - 0.95*
+* *$\delta$*: Constante de Stefan-Boltzmann
+* *A*: Área del objeto
 
-$$ q= \epsilon\delta A(Tobjeto-Tambiente) $$
-
-$\epsilon$=emisitividad del objeto
-
-$\epsilon$(arcilla 70°)=0.9-0.95
-
-$\delta$=constante de Stefan-Boltzmann 
-
-A=area del objeto
-
-Para realizar un cálculo exacto hay que tener en cuenta ambas formas de transferencia de calor. Siendo la predominante la transferencia por conducción.
+> Para realizar un cálculo exacto hay que tener en cuenta ambas formas de transferencia de calor. Siendo la predominante la transferencia por conducción.
 Por diversas cuestiones se decidió descartar esta opción y tomar en cuenta la siguiente formula.
 
-* El segundo enfoque fue utilizar la diferencia entre temperaturas medidas por el sensor DHT en diferentes lugares del experimento. 
+Otro que nos planteamos fue utilizar la diferencia entre temperaturas medidas por el sensor DHT en diferentes lugares del experimento.
 
 Las formulas que se utilizaron son las siguiente:
 
-$$ Error Interno =
-| (TDHTInterno - Tdeseada)/Tdeseada | < 0,1 $$
+$$ Error Interno = \left|\frac{(T_{DHTInterno} - T_{Deseada})}{T_{Deseada}}\right| < 0,05 $$
 
-$$ Error Externo =
-| (TDHTInterno - TDHTExterno)/TDHTExterno | < 0,1 $$
+$$ Error Externo = \left|\frac{(T_{DHTInterno} - T_{DHTExterno})}{T_{DHTExterno}}\right| < 0,05 $$
 
-En nuestra implementación se considera que un error menor al 10% es suficiente para obtener el resultado esperado. En caso que se quiera una mayor precisión se debería utilizar un error menor.
+En nuestra implementación se considera que un error menor al 5% es suficiente para obtener el resultado esperado. En caso que se quiera una mayor precisión se debería utilizar un error menor.
 
-## 25/11/23 - Consultas sobre medición de experimentos.
-A día de hoy nos encontramos en condiciones de realizar los diferentes experimentos para controlar y medir la transferencia de calor. Nos interesaría saber con que profundidad y cuantos experimentos deberíamos llevar a cabo. 
+## 25/11/23 - Consultas sobre medición de experimentos
+
+A día de hoy nos encontramos en condiciones de realizar los diferentes experimentos para controlar y medir la transferencia de calor. Nos interesaría saber con que profundidad y cuantos experimentos deberíamos llevar a cabo.
 
 ## 27/11/23 - Prof. Fernando
 
 Sobre los experimentos, tengan en cuenta:
-- Lo indicado en el comentario del 20/11 respecto a acordar una clase de consulta presencial.
-- En cada explicación que tuvieron del sistema, tanto a ppios. del curso como en reuniones posteriores, se hicieron esquemas o explicaciones en el pizarrón del que tomaron fotos y pueden utilizar para tener como referencia en lo que se confirme en la consulta presencial. Esas fotos no han sido volcadas en esta bitácora y sería bueno que estén, tanto para referencia como para tener como punto de partida para/en la consulta presencial. Si no las tienen, no se preocupen, aunque deberían estar.
+
+* Lo indicado en el comentario del 20/11 respecto a acordar una clase de consulta presencial.
+* En cada explicación que tuvieron del sistema, tanto a ppios. del curso como en reuniones posteriores, se hicieron esquemas o explicaciones en el pizarrón del que tomaron fotos y pueden utilizar para tener como referencia en lo que se confirme en la consulta presencial. Esas fotos no han sido volcadas en esta bitácora y sería bueno que estén, tanto para referencia como para tener como punto de partida para/en la consulta presencial. Si no las tienen, no se preocupen, aunque deberían estar.
 
 Respecto a lo comentado con fecha del 24/11:
-- La reunión no fue ese día. Si bien no es necesariamente relevante, cuando a futuro se lea puede interpretarse que se hizo ese día. Es importante reflejar en la bitácora lo que se hizo cuando se hizo o al menos cuándo se hizo. Puede ser algo del estilo: "el día dd/mm/aa ... etc.". Es decir: se puede dejar constancia en la bitácora algo que sucedió en el pasado, indicando cuándo se llevó a cabo la tarea de la que se deja constancia. 
-- En este caso, dado que son consideraciones de requerimientos, es importante considerar que son detalles que se determinaron al ppio. del curso y que se ajustaron o repitieron y se dieron detalles específicos en esta reunión.
+
+* La reunión no fue ese día. Si bien no es necesariamente relevante, cuando a futuro se lea puede interpretarse que se hizo ese día. Es importante reflejar en la bitácora lo que se hizo cuando se hizo o al menos cuándo se hizo. Puede ser algo del estilo: "el día dd/mm/aa ... etc.". Es decir: se puede dejar constancia en la bitácora algo que sucedió en el pasado, indicando cuándo se llevó a cabo la tarea de la que se deja constancia.
+* En este caso, dado que son consideraciones de requerimientos, es importante considerar que son detalles que se determinaron al ppio. del curso y que se ajustaron o repitieron y se dieron detalles específicos en esta reunión.
+
+## 05/12/23 - Refinamiento del prototipo
+
+Continuando con el trabajo realizado el día 22 de noviembre, se procede a refinar un poco más el funcionamiento del prototipo, ya que se detectaron algunos errores en el funcionamiento del mismo.
+
+Se procede a realizar las siguientes correcciones:
+
+* Uso de la librería __AsyncJson__ para el manejo de datos en formato JSON.
+* Actualización de IDs en las vistas HTML.
+* Implementación de Prettier para el formateo de código.
+
+Luego de realizar las correcciones mencionadas anteriormente, se procede a realizar las siguientes pruebas:
+
+* Conexión al servidor HTTP.
+* Configuración de los parámetros del sistema.
+* Inicio del censado de datos.
+* Finalización del censado de datos.
+* Visualización de los datos obtenidos.
+
+Las pruebas mencionadas anteriormente fueron realizadas con éxito.
